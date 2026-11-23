@@ -5,6 +5,8 @@
 [![License](https://badgen.net/badge/license/Free%20%2F%20Pro/purple)](#pro-edition--licensing)
 [![Platform](https://badgen.net/badge/platform/Windows/black)](https://chililikobo.github.io/en/pinsharpico.html)
 
+![pinsharpico-compare.png](pinsharpico-compare.png)
+
 [English](#english) | [日本語](#日本語)
 
 ---
