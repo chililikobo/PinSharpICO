@@ -29,6 +29,7 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 | **Supported Image Formats** | **PNG only** (`.png`) | **PNG, JPEG, BMP, WebP** |
 | **Batch & Folder Conversion** | 1 file at a time | **Multi-file & recursive folders** |
 | **Shape Masks (Icon Clipping)** | Square (Unclipped) | **Square, Rounded, Circle** |
+| **Output Format** | **ICO (`.ico`) & Same Format (Per Size)** | **ICO (`.ico`) & Same Format (Per Size)** |
 | **Output Destination Routing** | Same folder as source | **Same folder, `icons/` subfolder, Custom folder** |
 | **Command Line Interface (CLI)** | Not supported | **Fully supported** (headless automation) |
 | **License Model** | Free (Personal & Commercial) | One-time purchase (Lifetime license) |
@@ -56,7 +57,7 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 1. Extract the downloaded ZIP archive and place the folder anywhere.
    *(Keep the bundled DLLs in the same folder as `PinSharpICO.exe`.)*
 2. Launch `PinSharpICO.exe`.
-3. Pick your preferred sizes, shape [Pro], and output destination [Pro] (optional).
+3. Pick your preferred sizes, output format (ICO or Same Format), shape [Pro], and output destination [Pro] (optional).
 4. Drag and drop your image file (or folder [Pro]) into the center area.
 5. The `.ico` file is automatically generated and saved! Click **Show in Explorer** to open the output folder.
 
@@ -82,6 +83,9 @@ PinSharpICO.exe "D:\Assets\Images" --subfolder
 
 # Generate only specific sizes
 PinSharpICO.exe "icon.png" -s 16,32,48,256
+
+# Export per-size images in the source format (e.g., icon_16px.png, icon_32px.png...)
+PinSharpICO.exe "icon.png" -f same -s 16,32,48,256
 ```
 
 ### Pro Edition & Licensing
@@ -141,6 +145,7 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 | **対応画像フォーマット** | **PNG のみ**（`.png`） | **PNG, JPEG, BMP, WebP** |
 | **一括変換（バッチ処理）** | 1ファイルずつ | **複数ファイル ＆ フォルダ一括（再帰探索対応）** |
 | **形状マスク（アイコン切り抜き）** | 四角形（クリップなし） | **四角形、角丸、円形** |
+| **出力フォーマット** | **ICO（`.ico`）＆ 元の拡張子（サイズ別）** | **ICO（`.ico`）＆ 元の拡張子（サイズ別）** |
 | **スマート出力先フォルダー管理** | 元画像と同じフォルダー | **同じフォルダー、`icons/` サブ、任意指定パス** |
 | **コマンドライン実行 (CLI)** | 非対応 | **完全対応**（スクリプト自動化） |
 | **料金・ライセンス** | 無料（個人・商用問わず） | 有料買い切り（永久ライセンス） |
@@ -168,7 +173,7 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 1. ダウンロードしたZIPアーカイブを展開し、フォルダごと任意の場所に配置します。
    *(同梱のDLLファイルは `PinSharpICO.exe` と同じフォルダに置いたままにしてください。)*
 2. `PinSharpICO.exe` をダブルクリックして起動します。
-3. 必要に応じてサイズ・形状【Pro】・保存先【Pro】を選択します（標準で全サイズが選択されています）。
+3. 必要に応じてサイズ・出力形式（ICO / 元の拡張子）・形状【Pro】・保存先【Pro】を選択します（標準で全サイズ・ICO形式が選択されています）。
 4. 画像ファイル（またはフォルダ【Pro】）を画面中央へドラッグ＆ドロップします。
 5. 一瞬でアイコンファイル（`.ico`）が生成・保存されます。「エクスプローラーで表示」ボタンで出力先をすぐに確認できます。
 
@@ -194,6 +199,9 @@ PinSharpICO.exe "D:\Images" --subfolder
 
 # 6. 生成するサイズを限定して高速変換
 PinSharpICO.exe "icon.png" -s 16,32,48,256
+
+# 7. 元と同じ拡張子でサイズ別に出力 (例: icon_16px.png, icon_32px.png...)
+PinSharpICO.exe "icon.png" -f same -s 16,32,48,256
 ```
 
 ### Pro版の購入とライセンス登録
