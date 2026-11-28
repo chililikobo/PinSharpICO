@@ -24,7 +24,7 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 | **Windows Standard Sizes (11 sizes)** | Yes (16px to 256px) | Yes (16px to 256px) |
 | **Ultra-Sharp Small-Size Scaling** | Yes | Yes |
 | **Multi-Size 1:1 Result Previews** | Yes (Up to 5 smallest sizes) | Yes (Up to 5 smallest sizes) |
-| **Bilingual UI (EN / JA Toggle)** | Yes ([F2] key) | Yes ([F2] key) |
+| **Multi-Language UI (16 Languages)** | Yes (Popover menu / [F2]) | Yes (Popover menu / [F2]) |
 | **Settings Persistence** | Yes (`settings.json`) | Yes (`settings.json`) |
 | **Supported Image Formats** | **PNG only** (`.png`) | **PNG, JPEG, BMP, WebP** |
 | **Batch & Folder Conversion** | 1 file at a time | **Multi-file & recursive folders** |
@@ -49,7 +49,7 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
   *(Non-square images are automatically centered and cleanly clipped).*
 * **Flexible Output Destinations [Pro]**: Save alongside the original image, automatically create an `icons/` subfolder, or choose any custom folder. Existing files are safely numbered `(1), (2)...` to avoid accidental overwrites.
 * **Command Line Interface (CLI) Automation [Pro]**: Run batch conversions directly from Command Prompt, PowerShell, or local build scripts without opening the GUI. *(Note: Cloud-hosted ephemeral CI/CD environments such as GitHub Actions runners are not supported due to machine-bound license activation.)*
-* **Multi-Language GUI & Persistent Settings**: Press `[F2]` or click the language badge to toggle between English and Japanese. All options are automatically remembered for future launches.
+* **Multi-Language GUI (16 Languages) & Persistent Settings**: Automatically detects your OS language on first launch across 16 supported languages (English, Japanese, Simplified/Traditional Chinese, Korean, Spanish, German, French, Brazilian Portuguese, Italian, Russian, Turkish, Indonesian, Vietnamese, Thai, and Polish). Switch instantaneously with zero flicker via the header language popover menu or `[F2]` / `[Ctrl+L]`, or pass `-l` / `--lang <code>` at launch. All options are automatically remembered for future launches.
 * **Native AOT Compiled**: Built with .NET 10 (Native AOT) as a standalone portable application. No .NET runtime installation required.
 
 ### Quick Start (GUI)
@@ -86,6 +86,9 @@ PinSharpICO.exe "icon.png" -s 16,32,48,256
 
 # Export per-size images in the source format (e.g., icon_16px.png, icon_32px.png...)
 PinSharpICO.exe "icon.png" -f same -s 16,32,48,256
+
+# Specify display language for CLI output (or pass alone to launch GUI in that language)
+PinSharpICO.exe "icon.png" --lang ja
 ```
 
 ### Pro Edition & Licensing
@@ -140,7 +143,7 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 | **Windows標準全11サイズ対応** | ○（16px〜256px） | ○（16px〜256px） |
 | **極小サイズ高鮮明処理** | ○ | ○ |
 | **仕上がりプレビュー表示** | ○（小さい順に最大5サイズ） | ○（小さい順に最大5サイズ） |
-| **日英UI言語切り替え** | ○（[F2] キー） | ○（[F2] キー） |
+| **多言語UI対応（全16言語）** | ○（言語メニュー / [F2] キー） | ○（言語メニュー / [F2] キー） |
 | **設定の自動保存** | ○（`settings.json`） | ○（`settings.json`） |
 | **対応画像フォーマット** | **PNG のみ**（`.png`） | **PNG, JPEG, BMP, WebP** |
 | **一括変換（バッチ処理）** | 1ファイルずつ | **複数ファイル ＆ フォルダ一括（再帰探索対応）** |
@@ -165,7 +168,7 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
   *(正方形でない画像も、自動で中央に合わせて綺麗に切り抜きます)*
 * **便利な保存先設定【Pro限定】**: 「元画像と同じ場所」「iconsフォルダを自動作成して保存」「好きなフォルダを指定して保存」から選べます。同名ファイルがある場合は自動で `(1), (2)...` と連番が付くため安全です。
 * **コマンドライン（CLI）自動化【Pro限定】**: コマンドプロンプト、PowerShell、ローカルのビルドスクリプト等から直接アイコン作成を実行できます（※PC固有のライセンス認証を行っているため、使い捨てのクラウドCI/CD環境［GitHub-hostedランナー等］には対応しておりません）。
-* **日本語・英語の切り替え ＆ 設定の自動保存**: 右上の言語ボタン、またはキーボードの `[F2]` キーでいつでも日本語と英語を切り替えられます。選んだサイズや設定は次回起動時にも自動で引き継がれます。
+* **全16言語の多言語対応 ＆ 設定の自動保存**: 初回起動時にOSの表示言語を自動判定し、全16言語（英語・日本語・簡体字/繁体字中国語・韓国語・スペイン語・ドイツ語・フランス語・ポルトガル語［ブラジル］・イタリア語・ロシア語・トルコ語・インドネシア語・ベトナム語・タイ語・ポーランド語）に対応しています。ヘッダーの言語メニューまたは `[F2]` / `[Ctrl+L]` キーでチラつきなく即座に切り替えられるほか、起動引数 `-l` / `--lang <コード>` でも指定できます。選んだサイズや設定は次回起動時にも自動で引き継がれます。
 * **Native AOT コンパイル**: .NET 10 (Native AOT) により単体で軽快に動作し、.NETランタイムなどの追加インストールは不要です。
 
 ### 使い方（GUI）
@@ -202,6 +205,9 @@ PinSharpICO.exe "icon.png" -s 16,32,48,256
 
 # 7. 元と同じ拡張子でサイズ別に出力 (例: icon_16px.png, icon_32px.png...)
 PinSharpICO.exe "icon.png" -f same -s 16,32,48,256
+
+# 8. 表示言語を指定して実行（--lang 単体指定時はその言語でGUIを起動）
+PinSharpICO.exe "icon.png" --lang en
 ```
 
 ### Pro版の購入とライセンス登録
