@@ -13,7 +13,7 @@
 
 ## English
 
-PinSharp ICO is a fast and easy-to-use Windows icon (`.ico`) generator designed to produce crisp, highly legible icons from images. It eliminates common downscaling issues—such as muddy gray outlines, clogged dark slits, and blurred shapes—ensuring fine lines, typography, and details stay sharp even at tiny sizes like 16×16 and 24×24.
+PinSharp ICO is a fast and easy-to-use Windows icon (`.ico`) generator designed to produce crisp, highly legible icons from images. It eliminates common downscaling issues—such as muddy gray outlines, clogged slits, washed-out white backgrounds, and blurred shapes—ensuring fine lines, typography, and details stay sharp even at tiny sizes like 16×16, 20×20, and 24×24 while keeping curves and gradients smooth.
 
 Simply drag and drop an image into the window, and your icon is ready in an instant!
 
@@ -38,7 +38,7 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 
 * **Automated Save on Drag-and-Drop**: Simply drag and drop an image into the window (or click to browse). The conversion starts immediately, and the generated `.ico` file is automatically saved without needing to click any "Save" buttons.
 * **Full Coverage of All 11 Standard Windows Sizes**: Supports 16, 20, 24, 32, 40, 48, 64, 72, 96, 128, and 256 px. Switch between convenient presets (All, Standard, Compact) with one click.
-* **Ultra-Sharp Downscaling for Tiny Sizes**: Fine borders, text, and tight slits stay crisp and high-contrast instead of blurring into the background.
+* **Ultra-Sharp Downscaling for Tiny Sizes**: Fine borders, text, and tight slits stay crisp and high-contrast at 16×16, 20×20, and 24×24 without muddy white-background bleed—while preserving smooth circular curves, soft shadows, and photographic gradients across all resolutions.
 * **Multi-Size Result Previews**: Displays up to 5 preview thumbnails in ascending order (smallest first) right after generation for instant legibility verification.
 * **Multiple Image Formats Supported [Pro]**: Directly converts PNG (`.png`), JPEG (`.jpg` / `.jpeg`), BMP (`.bmp`), and WebP (`.webp`).
 * **Batch Multi-File & Recursive Folder Conversion [Pro]**: Drop multiple images to convert them in sequence, or drop an entire folder to automatically discover and convert all supported images inside subfolders.
@@ -132,7 +132,7 @@ For detailed copyright notices and license agreements, refer to [ThirdPartyNotic
 
 PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用のアイコンファイル（`.ico`）を誰でもかんたんに作成できる高画質アイコン生成ツールです。
 
-一般的なツールで起きがちな「小さいサイズでの線のぼやけ」「文字や隙間の黒つぶれ」「輪郭のにじみ」を解消し、16×16や24×24などの極小サイズでもくっきりパキッとした見やすいアイコンを自動で作成します。
+一般的なツールで起きがちな「小さいサイズでの線のぼやけ」「文字や隙間の潰れ」「白背景のグレー濁り・輪郭のにじみ」を解消し、16×16・20×20・24×24などの極小サイズでも、曲線やグラデーションの滑らかさを保ったままくっきりパキッとした見やすいアイコンを自動で作成します。
 
 画像を画面に「ポイッ」とドラッグ＆ドロップするだけで、面倒な設定なしですぐにきれいなアイコンが完成します。
 
@@ -157,7 +157,7 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 
 * **画像を落とすだけの「全自動保存」**: 画像をウィンドウにドラッグ＆ドロップするだけで処理がスタートし、完了と同時に自動保存されます（保存ボタンを押す手間はありません）。
 * **Windows標準の全11サイズ（16〜256px）対応**: 16, 20, 24, 32, 40, 48, 64, 72, 96, 128, 256 px を網羅。All / Standard / Compact のプリセットボタンでワンクリック切り替えが可能です。
-* **小さいサイズでも潰れない高鮮明処理**: 16×16や24×24などの極小サイズでも、細い枠線や文字、隙間のコントラストをしっかり保ち、くっきり浮かび上がらせます。
+* **小さいサイズでも潰れない高鮮明処理**: 16×16・20×20・24×24などの極小サイズでも、細い枠線や文字、隙間のコントラストをしっかり保ち、白背景のにじみも抑えてくっきり浮かび上がらせます（円形や曲線、写真の階調も滑らかに維持）。
 * **小さい順に5つの仕上がりプレビュー**: 変換後、特に確認したい小さいサイズ順にプレビューが表示され、仕上がりをすぐにチェックできます。
 * **いろいろな画像形式に対応【Pro限定】**: PNG画像に加えて、写真やイラストでよく使われるJPEG（`.jpg` / `.jpeg`）、BMP（`.bmp`）、WebP（`.webp`）の読み込みに対応しています。
 * **複数ファイル＆フォルダごと一括変換【Pro限定】**: 複数の画像をまとめてドラッグ＆ドロップして一括変換できます。フォルダをドロップすれば、サブフォルダ内も含めて対応画像を自動探索してまとめてアイコン化します。
