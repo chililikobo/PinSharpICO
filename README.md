@@ -30,7 +30,8 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 | **Multi-Language UI (16 Languages)** | Yes (Popover menu / [F2]) | Yes (Popover menu / [F2]) |
 | **Settings Persistence** | Yes (`settings.json`) | Yes (`settings.json`) |
 | **Supported Image Formats** | **PNG only** (`.png`) | **PNG, JPEG, BMP, WebP** |
-| **Batch & Folder Conversion** | 1 file at a time | **Multi-file & recursive folders** |
+| **Batch & Folder Conversion** | 1 file at a time | **Multi-file & recursive folders** (with gallery & batch re-export) |
+| **Completed ICO Re-editing** | Not supported | **Yes** (non-destructive open, swap/add sizes, extract PNG/Favicon) |
 | **Shape Masks (Icon Clipping)** | Square (Unclipped) | **Square, Rounded, Circle** |
 | **Output Format** | **ICO, Same Format, Web Favicon & PWA Kit** | **ICO, Same Format, Web Favicon & PWA Kit** |
 | **Output Destination Routing** | Same folder as source | **Same folder, `icons/` subfolder, Custom folder** |
@@ -46,7 +47,8 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 * **Web Favicon & PWA Kit Output**: Select **Favicon** to export all 10 web-ready files (`favicon.ico` [16/32/48], `16/32/48/96/180/192/512px` PNGs, `site.webmanifest`, and `favicon-tags.html`) into `{name}_favicon/`, with one-click **HTML** `<link>` tag copy.
 * **Portable Clipboard Paste (`Ctrl+V`)**: Paste screenshots, transparent PNGs, DIB/DIBV5 images, or copied image files directly via `Ctrl+V` or the Paste button. Everything is saved inside `clipboard/` next to the app without touching `%TEMP%` or the registry.
 * **Multiple Image Formats Supported [Pro]**: Directly converts PNG (`.png`), JPEG (`.jpg` / `.jpeg`), BMP (`.bmp`), and WebP (`.webp`).
-* **Batch Multi-File & Recursive Folder Conversion [Pro]**: Drop multiple images to convert them in sequence, or drop an entire folder to automatically discover and convert all supported images inside subfolders.
+* **Batch Multi-File & Recursive Folder Conversion [Pro]**: Drop multiple images to convert them in sequence, or drop an entire folder to automatically discover and convert all supported images inside subfolders. After conversion, switch items via the navigator/gallery to tweak individual sizes, apply a size setting to all files, or batch re-export with updated settings.
+* **Non-Destructive Completed ICO Re-editing [Pro]**: Drop or select existing `.ico` files (single, multiple, or an ICO-only folder) to inspect them without writing any files. Preserve unique embedded frames, swap sizes with PinSharp/Standard candidates from the largest frame, add/remove sizes, change shapes, extract per-size PNGs, or export a Favicon kit. Original `.ico` files are never overwritten—changes are saved safely to a new numbered file such as `(1)`.
 * **Modern Shape Masks [Pro]**:
   * **Square**: Standard unclipped icon.
   * **Rounded**: Sleek, modern rounded corners like popular desktop & mobile apps.
@@ -63,7 +65,7 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
    *(Keep the bundled DLLs in the same folder as `PinSharpICO.exe`.)*
 2. Launch `PinSharpICO.exe`.
 3. Pick your preferred sizes, output format (ICO, Same Format, or Favicon), shape [Pro], and output destination [Pro] (optional).
-4. Drag and drop your image file (or folder [Pro]) into the center area, or press `Ctrl+V` / click **Paste** to convert from the clipboard.
+4. Drag and drop your image file, existing `.ico` file [Pro], or folder [Pro] into the center area, or press `Ctrl+V` / click **Paste** to convert from the clipboard.
 5. Output files are automatically generated and saved! Use **Preview Studio** to switch backgrounds, compare, copy a comparison card, copy Favicon HTML tags, or tweak individual sizes, then click **Show in Explorer** to open the output folder.
 
 ### Command Line Usage (CLI) [Pro Edition]
@@ -155,7 +157,8 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 | **多言語UI対応（全16言語）** | ○（言語メニュー / [F2] キー） | ○（言語メニュー / [F2] キー） |
 | **設定の自動保存** | ○（`settings.json`） | ○（`settings.json`） |
 | **対応画像フォーマット** | **PNG のみ**（`.png`） | **PNG, JPEG, BMP, WebP** |
-| **一括変換（バッチ処理）** | 1ファイルずつ | **複数ファイル ＆ フォルダ一括（再帰探索対応）** |
+| **一括変換（バッチ処理）** | 1ファイルずつ | **複数ファイル ＆ フォルダ一括**（一覧切替・一括再出力対応） |
+| **完成済み ICO の再編集** | 非対応 | **対応**（非破壊オープン・サイズ別差し替え/追加・PNG/Favicon展開） |
 | **形状マスク（アイコン切り抜き）** | 四角形（クリップなし） | **四角形、角丸、円形** |
 | **出力フォーマット** | **ICO・元の拡張子・Web用 Favicon & PWA 一式** | **ICO・元の拡張子・Web用 Favicon & PWA 一式** |
 | **スマート出力先フォルダー管理** | 元画像と同じフォルダー | **同じフォルダー、`icons/` サブ、任意指定パス** |
@@ -171,7 +174,8 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 * **Web用 Favicon & PWA 一式出力**: 出力形式 **Favicon** を選ぶだけで、全10ファイル（`favicon.ico` [16/32/48]、16/32/48/96/180/192/512px PNG、`site.webmanifest`、`favicon-tags.html`）を `{名前}_favicon/` へ一括出力します。完了画面の **HTML** ボタンから `<head>` 用タグをワンクリックコピー可能です。
 * **ポータブルなクリップボード貼り付け（`Ctrl+V`）**: スクショ・透過PNG・DIB/DIBV5・コピー済みファイルを `Ctrl+V` または貼り付けボタンから直接変換できます。`%TEMP%` やレジストリを汚さず、アプリ内の `clipboard/` フォルダへ自動保存します。
 * **いろいろな画像形式に対応【Pro限定】**: PNG画像に加えて、写真やイラストでよく使われるJPEG（`.jpg` / `.jpeg`）、BMP（`.bmp`）、WebP（`.webp`）の読み込みに対応しています。
-* **複数ファイル＆フォルダごと一括変換【Pro限定】**: 複数の画像をまとめてドラッグ＆ドロップして一括変換できます。フォルダをドロップすれば、サブフォルダ内も含めて対応画像を自動探索してまとめてアイコン化します。
+* **複数ファイル＆フォルダごと一括変換【Pro限定】**: 複数の画像をまとめてドラッグ＆ドロップして一括変換できます。フォルダをドロップすれば、サブフォルダ内も含めて対応画像を自動探索してまとめてアイコン化します。変換後はナビゲーター／一覧から各ファイルを切り替え、サイズ別差し替え・「全件に適用」・一括再出力が可能です。
+* **完成済み ICO の非破壊再編集【Pro限定】**: 既存の `.ico` ファイル（単数・複数・ICOのみのフォルダ）を書き出しなしでプレビュー展開できます。独自の内包フレームを保護しつつ最大フレームから PinSharp／通常縮小を比較・差し替えできるほか、不足サイズの追加・削除・形状変更・PNG展開・Favicon化に対応しています。元の `.ico` は上書きせず、初回変更時・再出力時に `(1)` 等の連番を付けて安全に別ファイルとして保存します。
 * **角丸や丸型のアイコンに切り抜き【Pro限定】**:
   * **四角形（Square）**: 元の形のまま出力。
   * **角丸（Rounded）**: モダンなアプリアイコン風のおしゃれな角丸。
@@ -188,8 +192,8 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
    *(同梱のDLLファイルは `PinSharpICO.exe` と同じフォルダに置いたままにしてください。)*
 2. `PinSharpICO.exe` をダブルクリックして起動します。
 3. 必要に応じてサイズ・出力形式（ICO / 元の拡張子 / Favicon）・形状【Pro】・保存先【Pro】を選択します（標準で全サイズ・ICO形式が選択されています）。
-4. 画像ファイル（またはフォルダ【Pro】）を画面中央へドラッグ＆ドロップするか、`Ctrl+V` / **貼り付け** ボタンでクリップボードから直接変換します。
-5. ファイルが自動生成・保存されます。プレビュースタジオで背景切替・比較・比較画像コピー・HTMLタグコピー・サイズ別の差し替えができ、「エクスプローラーで表示」ボタンで出力先をすぐに確認できます。
+4. 画像ファイル、既存の `.ico` ファイル【Pro】、またはフォルダ【Pro】を画面中央へドラッグ＆ドロップするか、`Ctrl+V` / **貼り付け** ボタンでクリップボードから直接変換します。
+5. ファイルが自動生成・保存されます。プレビュースタジオで背景切替・比較・比較画像コピー・HTMLタグコピー・サイズ別の差し替えができ、「フォルダーを開く」ボタンで出力先をすぐに確認できます。
 
 ### コマンドラインからの使い方（CLI）【Pro版限定】
 
