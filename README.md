@@ -7,6 +7,8 @@
 
 ![pinsharpico-compare.png](pinsharpico-compare.png)
 
+![pinsharpico256_compare.png](pinsharpico256_compare.png)
+
 [English](#english) | [日本語](#日本語)
 
 ---
@@ -23,13 +25,14 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 | :--- | :--- | :--- |
 | **Windows Standard Sizes (11 sizes)** | Yes (16px to 256px) | Yes (16px to 256px) |
 | **Ultra-Sharp Small-Size Scaling** | Yes | Yes |
-| **Multi-Size 1:1 Result Previews** | Yes (Up to 5 smallest sizes) | Yes (Up to 5 smallest sizes) |
+| **Preview Studio** | Yes (All sizes, Dark/Light/Checker, compare & per-size replace) | Yes (All sizes, Dark/Light/Checker, compare & per-size replace) |
+| **Clipboard Paste (`Ctrl+V`)** | Yes (Portable `clipboard/`) | Yes (Portable `clipboard/`) |
 | **Multi-Language UI (16 Languages)** | Yes (Popover menu / [F2]) | Yes (Popover menu / [F2]) |
 | **Settings Persistence** | Yes (`settings.json`) | Yes (`settings.json`) |
 | **Supported Image Formats** | **PNG only** (`.png`) | **PNG, JPEG, BMP, WebP** |
 | **Batch & Folder Conversion** | 1 file at a time | **Multi-file & recursive folders** |
 | **Shape Masks (Icon Clipping)** | Square (Unclipped) | **Square, Rounded, Circle** |
-| **Output Format** | **ICO (`.ico`) & Same Format (Per Size)** | **ICO (`.ico`) & Same Format (Per Size)** |
+| **Output Format** | **ICO, Same Format, Web Favicon & PWA Kit** | **ICO, Same Format, Web Favicon & PWA Kit** |
 | **Output Destination Routing** | Same folder as source | **Same folder, `icons/` subfolder, Custom folder** |
 | **Command Line Interface (CLI)** | Not supported | **Fully supported** (headless automation) |
 | **License Model** | Free (Personal & Commercial) | One-time purchase (Lifetime license) |
@@ -39,7 +42,9 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 * **Automated Save on Drag-and-Drop**: Simply drag and drop an image into the window (or click to browse). The conversion starts immediately, and the generated `.ico` file is automatically saved without needing to click any "Save" buttons.
 * **Full Coverage of All 11 Standard Windows Sizes**: Supports 16, 20, 24, 32, 40, 48, 64, 72, 96, 128, and 256 px. Switch between convenient presets (All, Standard, Compact) with one click.
 * **Ultra-Sharp Downscaling for Tiny Sizes**: Fine borders, typography, thin strokes, and tight slits stay crisp, uniform, and high-contrast from 16×16 to 32×32 without muddy white-background bleed or color fringing—while preserving consistent stroke thickness at medium sizes (32–64 px) and smooth curves, soft shadows, and photographic gradients across all resolutions.
-* **Multi-Size Result Previews**: Displays up to 5 preview thumbnails in ascending order (smallest first) right after generation for instant legibility verification.
+* **Preview Studio & Per-Size Replacement**: Inspect every generated size in a horizontally scrollable dock with 3 background modes (Dark / Light / Checkerboard), a hover comparison loupe, a global **Compare** toggle (`C`), and shareable **Card** copy (Right-click or `Shift`+click to save PNG). Click any size chip to switch **Original / Custom** × **PinSharp / Standard**, drop a custom image directly onto a chip, right-click for quick toggle, reset all, or click **Re-export** after changing settings.
+* **Web Favicon & PWA Kit Output**: Select **Favicon** to export all 10 web-ready files (`favicon.ico` [16/32/48], `16/32/48/96/180/192/512px` PNGs, `site.webmanifest`, and `favicon-tags.html`) into `{name}_favicon/`, with one-click **HTML** `<link>` tag copy.
+* **Portable Clipboard Paste (`Ctrl+V`)**: Paste screenshots, transparent PNGs, DIB/DIBV5 images, or copied image files directly via `Ctrl+V` or the Paste button. Everything is saved inside `clipboard/` next to the app without touching `%TEMP%` or the registry.
 * **Multiple Image Formats Supported [Pro]**: Directly converts PNG (`.png`), JPEG (`.jpg` / `.jpeg`), BMP (`.bmp`), and WebP (`.webp`).
 * **Batch Multi-File & Recursive Folder Conversion [Pro]**: Drop multiple images to convert them in sequence, or drop an entire folder to automatically discover and convert all supported images inside subfolders.
 * **Modern Shape Masks [Pro]**:
@@ -57,9 +62,9 @@ Simply drag and drop an image into the window, and your icon is ready in an inst
 1. Extract the downloaded ZIP archive and place the folder anywhere.
    *(Keep the bundled DLLs in the same folder as `PinSharpICO.exe`.)*
 2. Launch `PinSharpICO.exe`.
-3. Pick your preferred sizes, output format (ICO or Same Format), shape [Pro], and output destination [Pro] (optional).
-4. Drag and drop your image file (or folder [Pro]) into the center area.
-5. The `.ico` file is automatically generated and saved! Click **Show in Explorer** to open the output folder.
+3. Pick your preferred sizes, output format (ICO, Same Format, or Favicon), shape [Pro], and output destination [Pro] (optional).
+4. Drag and drop your image file (or folder [Pro]) into the center area, or press `Ctrl+V` / click **Paste** to convert from the clipboard.
+5. Output files are automatically generated and saved! Use **Preview Studio** to switch backgrounds, compare, copy a comparison card, copy Favicon HTML tags, or tweak individual sizes, then click **Show in Explorer** to open the output folder.
 
 ### Command Line Usage (CLI) [Pro Edition]
 
@@ -86,6 +91,9 @@ PinSharpICO.exe "icon.png" -s 16,32,48,256
 
 # Export per-size images in the source format (e.g., icon_16px.png, icon_32px.png...)
 PinSharpICO.exe "icon.png" -f same -s 16,32,48,256
+
+# Export a complete Web Favicon & PWA kit (10 files)
+PinSharpICO.exe "logo.png" -f favicon
 
 # Specify display language for CLI output (or pass alone to launch GUI in that language)
 PinSharpICO.exe "icon.png" --lang ja
@@ -142,13 +150,14 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 | :--- | :--- | :--- |
 | **Windows標準全11サイズ対応** | ○（16px〜256px） | ○（16px〜256px） |
 | **極小サイズ高鮮明処理** | ○ | ○ |
-| **仕上がりプレビュー表示** | ○（小さい順に最大5サイズ） | ○（小さい順に最大5サイズ） |
+| **プレビュースタジオ** | ○（全サイズ・3背景・比較・サイズ別差し替え） | ○（全サイズ・3背景・比較・サイズ別差し替え） |
+| **クリップボード貼り付け（`Ctrl+V`）** | ○（アプリ内 `clipboard/` 保存） | ○（アプリ内 `clipboard/` 保存） |
 | **多言語UI対応（全16言語）** | ○（言語メニュー / [F2] キー） | ○（言語メニュー / [F2] キー） |
 | **設定の自動保存** | ○（`settings.json`） | ○（`settings.json`） |
 | **対応画像フォーマット** | **PNG のみ**（`.png`） | **PNG, JPEG, BMP, WebP** |
 | **一括変換（バッチ処理）** | 1ファイルずつ | **複数ファイル ＆ フォルダ一括（再帰探索対応）** |
 | **形状マスク（アイコン切り抜き）** | 四角形（クリップなし） | **四角形、角丸、円形** |
-| **出力フォーマット** | **ICO（`.ico`）＆ 元の拡張子（サイズ別）** | **ICO（`.ico`）＆ 元の拡張子（サイズ別）** |
+| **出力フォーマット** | **ICO・元の拡張子・Web用 Favicon & PWA 一式** | **ICO・元の拡張子・Web用 Favicon & PWA 一式** |
 | **スマート出力先フォルダー管理** | 元画像と同じフォルダー | **同じフォルダー、`icons/` サブ、任意指定パス** |
 | **コマンドライン実行 (CLI)** | 非対応 | **完全対応**（スクリプト自動化） |
 | **料金・ライセンス** | 無料（個人・商用問わず） | 有料買い切り（永久ライセンス） |
@@ -158,7 +167,9 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 * **画像を落とすだけの「全自動保存」**: 画像をウィンドウにドラッグ＆ドロップするだけで処理がスタートし、完了と同時に自動保存されます（保存ボタンを押す手間はありません）。
 * **Windows標準の全11サイズ（16〜256px）対応**: 16, 20, 24, 32, 40, 48, 64, 72, 96, 128, 256 px を網羅。All / Standard / Compact のプリセットボタンでワンクリック切り替えが可能です。
 * **小さいサイズでも潰れない高鮮明処理**: 16×16〜32×32の極小〜小サイズでも、細い枠線や文字、細線ロゴ、隙間のコントラストをしっかり保ち、白背景のにじみや色滲みも抑えてくっきり浮かび上がらせます（32〜64pxの細線幅の均一化や、円形・曲線・写真の滑らかな階調も維持）。
-* **小さい順に5つの仕上がりプレビュー**: 変換後、特に確認したい小さいサイズ順にプレビューが表示され、仕上がりをすぐにチェックできます。
+* **プレビュースタジオ ＆ サイズ別差し替え**: 生成した全サイズを横スクロールで確認でき、背景3モード切替（ダーク／ライト／市松模様）、ホバー比較ルーペ、**比較** トグル（`C` キー）、SNS共有用の **比較画像** コピー（右クリック／`Shift`+クリックでPNG保存）に対応しています。各サイズをクリックして **元の画像／個別画像 × PinSharp／通常縮小** を切替でき、チップへの直接ドロップ・右クリック即切替・一括リセット・設定変更後の **再出力** ボタンも利用できます。
+* **Web用 Favicon & PWA 一式出力**: 出力形式 **Favicon** を選ぶだけで、全10ファイル（`favicon.ico` [16/32/48]、16/32/48/96/180/192/512px PNG、`site.webmanifest`、`favicon-tags.html`）を `{名前}_favicon/` へ一括出力します。完了画面の **HTML** ボタンから `<head>` 用タグをワンクリックコピー可能です。
+* **ポータブルなクリップボード貼り付け（`Ctrl+V`）**: スクショ・透過PNG・DIB/DIBV5・コピー済みファイルを `Ctrl+V` または貼り付けボタンから直接変換できます。`%TEMP%` やレジストリを汚さず、アプリ内の `clipboard/` フォルダへ自動保存します。
 * **いろいろな画像形式に対応【Pro限定】**: PNG画像に加えて、写真やイラストでよく使われるJPEG（`.jpg` / `.jpeg`）、BMP（`.bmp`）、WebP（`.webp`）の読み込みに対応しています。
 * **複数ファイル＆フォルダごと一括変換【Pro限定】**: 複数の画像をまとめてドラッグ＆ドロップして一括変換できます。フォルダをドロップすれば、サブフォルダ内も含めて対応画像を自動探索してまとめてアイコン化します。
 * **角丸や丸型のアイコンに切り抜き【Pro限定】**:
@@ -176,9 +187,9 @@ PinSharp ICO（ピンシャープ・アイコ）は、画像からWindows用の�
 1. ダウンロードしたZIPアーカイブを展開し、フォルダごと任意の場所に配置します。
    *(同梱のDLLファイルは `PinSharpICO.exe` と同じフォルダに置いたままにしてください。)*
 2. `PinSharpICO.exe` をダブルクリックして起動します。
-3. 必要に応じてサイズ・出力形式（ICO / 元の拡張子）・形状【Pro】・保存先【Pro】を選択します（標準で全サイズ・ICO形式が選択されています）。
-4. 画像ファイル（またはフォルダ【Pro】）を画面中央へドラッグ＆ドロップします。
-5. 一瞬でアイコンファイル（`.ico`）が生成・保存されます。「エクスプローラーで表示」ボタンで出力先をすぐに確認できます。
+3. 必要に応じてサイズ・出力形式（ICO / 元の拡張子 / Favicon）・形状【Pro】・保存先【Pro】を選択します（標準で全サイズ・ICO形式が選択されています）。
+4. 画像ファイル（またはフォルダ【Pro】）を画面中央へドラッグ＆ドロップするか、`Ctrl+V` / **貼り付け** ボタンでクリップボードから直接変換します。
+5. ファイルが自動生成・保存されます。プレビュースタジオで背景切替・比較・比較画像コピー・HTMLタグコピー・サイズ別の差し替えができ、「エクスプローラーで表示」ボタンで出力先をすぐに確認できます。
 
 ### コマンドラインからの使い方（CLI）【Pro版限定】
 
@@ -206,7 +217,10 @@ PinSharpICO.exe "icon.png" -s 16,32,48,256
 # 7. 元と同じ拡張子でサイズ別に出力 (例: icon_16px.png, icon_32px.png...)
 PinSharpICO.exe "icon.png" -f same -s 16,32,48,256
 
-# 8. 表示言語を指定して実行（--lang 単体指定時はその言語でGUIを起動）
+# 8. Web用 Favicon & PWA アイコン一式（全10ファイル）を出力
+PinSharpICO.exe "logo.png" -f favicon
+
+# 9. 表示言語を指定して実行（--lang 単体指定時はその言語でGUIを起動）
 PinSharpICO.exe "icon.png" --lang en
 ```
 
